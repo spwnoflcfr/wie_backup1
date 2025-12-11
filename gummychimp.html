@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gummy Chimp</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', sans-serif;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 4em;
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 8px #000;
+    z-index: 10;
+    position: relative;
+  }
+
+  /* Banana Buttons */
+  .banana-button {
+    background: linear-gradient(to bottom, #fff176, #fbc02d);
+    border: 3px solid #fdd835;
+    border-radius: 50px;
+    padding: 20px 50px;
+    margin: 10px;
+    font-size: 1.5em;
+    color: #795548;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 5px #fbc02d;
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 10;
+    position: relative;
+  }
+
+  .banana-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px #fbc02d;
+  }
+
+  /* Floating Leaves */
+  .leaf {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: url('https://freepngimg.com/thumb/leaf/69272-leaves,apple-leaves-leaf-apple-free-png-hq.png') no-repeat center/contain;
+    animation: floatLeaf 10s linear infinite;
+  }
+
+  @keyframes floatLeaf {
+    0% { transform: translateY(-100px) rotate(0deg); }
+    50% { transform: translateY(100vh) rotate(180deg); }
+    100% { transform: translateY(-100px) rotate(360deg); }
+  }
+
+ 
+
+  /* Swinging Chimps */
+  .chimp {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: url('https://purepng.com/public/uploads/large/purepng.com-bananabananafruitside-vieworganic-481521306381lqons.png') no-repeat center/contain;
+    top: 20%;
+    animation: swing 3s ease-in-out infinite alternate;
+    z-index: 5;
+  }
+
+  .chimp:nth-child(1) { left: 20%; animation-delay: 0s; }
+  .chimp:nth-child(2) { left: 60%; animation-delay: 1s; }
+
+  @keyframes swing {
+    0% { transform: rotate(-20deg); }
+    50% { transform: rotate(20deg); }
+    100% { transform: rotate(-20deg); }
+  }
+</style>
+</head>
+<body>
+
+<h1>Gummy Chimp</h1>
+
+<a href="https://x.com/GummyChimp" class="banana-button">🍌 X</a>
+<a href="https://vibechain.com/market/gummypack-vol-1" class="banana-button">🍌 Vibe</a>
+
+<!-- Floating Leaves -->
+<div class="leaf" style="left:10%; animation-duration:12s;"></div>
+<div class="leaf" style="left:30%; animation-duration:8s;"></div>
+<div class="leaf" style="left:50%; animation-duration:15s;"></div>
+<div class="leaf" style="left:70%; animation-duration:10s;"></div>
+<div class="leaf" style="left:90%; animation-duration:13s;"></div>
+
+<!-- Jungle Trees -->
+<div class="tree left"></div>
+<div class="tree right"></div>
+
+<!-- Swinging Chimps -->
+<div class="chimp"></div>
+<div class="chimp"></div>
+
+</body>
+</html>

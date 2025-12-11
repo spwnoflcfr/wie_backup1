@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Merch</title>
+
+<style>
+  :root{
+    --red:#e22629;
+    --green:#1bb34a;
+    --black:#0c0c0c;
+    --neon-blue:#19b4ff;
+  }
+
+  html,body{
+    margin:0;
+    height:100%;
+    background:#000;
+    overflow-x:hidden;
+    font-family: Inter, sans-serif;
+    color:white;
+  }
+
+  /* Background artwork image */
+  .bg-image{
+    position:fixed;
+    inset:0;
+    background-image:url('/mnt/data/4.jpg');
+    background-size:cover;
+    background-position:center;
+    filter:blur(3px) brightness(0.55) saturate(130%);
+    z-index:-3;
+  }
+
+  /* Neon gradient sweep */
+  .bg-sweep{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(130deg,
+      rgba(255,47,166,0.22),
+      rgba(25,180,255,0.22),
+      rgba(46,233,107,0.22),
+      rgba(255,43,43,0.22)
+    );
+    background-size:400% 400%;
+    animation:sweep 14s ease infinite;
+    mix-blend-mode:screen;
+    z-index:-2;
+  }
+  @keyframes sweep{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+  }
+
+  /* ================================
+     FLOATING ARTWORK-STYLE BLOCKS
+     ================================ */
+  .bg-float{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+  }
+
+  .block{
+    position:absolute;
+    width:60px;
+    height:24px;
+    border-radius:4px;
+    animation:floatBlock linear infinite;
+    filter:drop-shadow(0 0 6px rgba(0,255,255,0.3));
+    transform:rotate(12deg);
+  }
+
+  @keyframes floatBlock{
+    0%{
+      transform:translateY(110vh) rotate(0deg);
+      opacity:0;
+    }
+    20%{ opacity:1; }
+    100%{
+      transform:translateY(-160vh) rotate(360deg);
+      opacity:0;
+    }
+  }
+
+  /* Main wrapper */
+  .wrap{
+    display:flex;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+  }
+
+  .card{
+    width:min(920px,95%);
+    padding:34px;
+    border-radius:22px;
+    backdrop-filter:blur(10px) saturate(160%);
+    background:rgba(0,0,0,0.35);
+    border:1px solid rgba(255,255,255,0.06);
+    box-shadow:
+      0 0 25px rgba(0,255,255,0.08),
+      0 0 70px rgba(255,0,100,0.08);
+  }
+
+  header.meta{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:22px;
+  }
+
+  .logo{
+    width:64px;
+    height:64px;
+    border-radius:14px;
+    background:conic-gradient(var(--red),var(--green),var(--black));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:900;
+    color:#fff;
+    box-shadow:0 0 32px rgba(255,255,255,0.18);
+  }
+
+  .title{
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:0.8px;
+    text-shadow:0 0 10px var(--neon-blue);
+  }
+
+  /* Buttons */
+  .buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    margin-top:14px;
+  }
+
+  .btn{
+    position:relative;
+    padding:15px 22px;
+    font-weight:800;
+    text-decoration:none;
+    font-size:15px;
+    color:white;
+    border-radius:14px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 6px 24px rgba(0,0,0,0.45);
+    transition:transform .15s ease, filter .2s ease;
+  }
+
+  .btn::before{
+    content:"";
+    position:absolute;
+    inset:-14px;
+    border-radius:24px;
+    background:radial-gradient(circle, rgba(0,255,255,0.25), transparent 65%);
+    filter:blur(12px);
+    opacity:0;
+    transform:scale(.8);
+    transition:opacity .3s ease, transform .3s ease;
+    z-index:-1;
+  }
+
+  .btn:hover::before,
+  .btn:active::before{
+    opacity:1;
+    transform:scale(1);
+  }
+
+  .btn:hover{
+    transform:translateY(-6px) scale(1.03);
+  }
+
+  .btn.insta{
+    background:linear-gradient(135deg,#ff2fa6,#19b4ff,#2ee96b);
+    color:#041014;
+    font-weight:900;
+  }
+
+  /* Click pulse */
+  .btn.clicked::after{
+    content:"";
+    position:absolute;
+    inset:-26px;
+    border-radius:40px;
+    background:radial-gradient(circle, rgba(25,180,255,0.25), transparent 65%);
+    animation:pulse 700ms ease-out;
+    pointer-events:none;
+  }
+
+  @keyframes pulse{
+    0%{ transform:scale(.7); opacity:1; }
+    60%{ transform:scale(1.22); opacity:.22; }
+    100%{ transform:scale(1.55); opacity:0; }
+  }
+
+  @media(max-width:880px){
+    .btn{ width:100%; justify-content:center; }
+    .card{ padding:22px; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="bg-image"></div>
+<div class="bg-sweep"></div>
+
+<!-- FLOATING ARTWORK COLOR BLOCKS -->
+<div class="bg-float" id="floatZone"></div>
+
+<script>
+  /* COLORS pulled directly from your artwork */
+  const blockColors = [
+    "var(--red)",
+    "var(--green)",
+    "var(--black)"
+  ];
+
+  const floatZone = document.getElementById("floatZone");
+
+  /* Generate 40 drifting blocks */
+  for (let i = 0; i < 40; i++) {
+    const b = document.createElement("div");
+    b.className = "block";
+
+    /* Random color from artwork palette */
+    b.style.background = blockColors[Math.floor(Math.random()*blockColors.length)];
+
+    /* Slight glitch-like flash via opacity wave */
+    b.style.animationDuration = (12 + Math.random()*20) + "s";
+    b.style.animationDelay = (-Math.random()*20) + "s";
+
+    /* Random horizontal start */
+    b.style.left = (Math.random()*100) + "%";
+
+    /* Random size variation */
+    const w = 40 + Math.random()*100;
+    const h = 16 + Math.random()*28;
+    b.style.width = w + "px";
+    b.style.height = h + "px";
+
+    floatZone.appendChild(b);
+  }
+</script>
+
+<div class="wrap">
+  <div class="card">
+    <header class="meta">
+      <div class="logo">TM</div>
+      <div class="title">Tempest Merch</div>
+    </header>
+
+    <div class="buttons">
+      <a href="https://store.fun/mclt" class="btn" target="_blank">Store dot Fun</a>
+      <a href="https://its-a-scam.myspreadshop.com/all?listModeOverride=DESIGN" class="btn" target="_blank">Spread Shop</a>
+      <a href="https://www.instagram.com/tempest.369/" class="btn insta" target="_blank">INSTAGRAM</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Click Pulse */
+  document.querySelectorAll('.btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      btn.classList.remove('clicked');
+      void btn.offsetWidth;
+      btn.classList.add('clicked');
+      setTimeout(()=>btn.classList.remove('clicked'),800);
+    });
+  });
+</script>
+
+</body>
+</html>

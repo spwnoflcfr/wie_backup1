@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silhouette Generator - White Background</title>
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #f0f0f0;
+    padding: 20px;
+  }
+  canvas {
+    border: 1px solid #333;
+    margin-top: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: white; /* ensure canvas is white */
+  }
+  .progress-container {
+    width: 80%;
+    background: #ccc;
+    border-radius: 10px;
+    margin: 10px auto;
+    height: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #4caf50;
+    border-radius: 10px;
+    transition: width 0.1s;
+  }
+  #runButton {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .time-label, .slider-label {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  input[type="range"] {
+    width: 300px;
+    margin-top: 5px;
+  }
+</style>
+</head>
+<body>
+<h1>Silhouette Generator - White Background</h1>
+
+<input type="file" id="imageInput" accept="image/*"><br>
+
+<div class="progress-container">
+  <div id="upload-progress" class="progress-bar"></div>
+</div>
+<div id="upload-time" class="time-label">Upload time: 0s</div>
+
+<button id="runButton" disabled>Run</button>
+
+<div class="slider-label">Threshold: <span id="thresholdValue">200</span></div>
+<input type="range" id="thresholdSlider" min="0" max="255" value="200" disabled>
+
+<p>Image Processing Progress:</p>
+<div class="progress-container">
+  <div id="image-progress" class="progress-bar"></div>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const imageInput = document.getElementById('imageInput');
+const runButton = document.getElementById('runButton');
+const thresholdSlider = document.getElementById('thresholdSlider');
+const thresholdValue = document.getElementById('thresholdValue');
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const imageProgress = document.getElementById('image-progress');
+const uploadProgress = document.getElementById('upload-progress');
+const uploadTimeLabel = document.getElementById('upload-time');
+
+let uploadedImage = null;
+let originalImageData = null;
+
+// Update threshold display
+thresholdSlider.addEventListener('input', () => {
+    thresholdValue.textContent = thresholdSlider.value;
+});
+
+// Handle file input and simulate upload progress
+imageInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    const startTime = Date.now();
+    const total = file.size;
+
+    reader.onloadstart = () => {
+        uploadProgress.style.width = '0%';
+        uploadTimeLabel.textContent = 'Upload time: 0s';
+    };
+
+    reader.onprogress = (event) => {
+        if (event.lengthComputable) {
+            const percent = Math.floor((event.loaded / total) * 100);
+            uploadProgress.style.width = percent + '%';
+
+            const elapsed = (Date.now() - startTime) / 1000;
+            const speed = event.loaded / elapsed;
+            const remaining = (total - event.loaded) / speed;
+            uploadTimeLabel.textContent = `Estimated time: ${remaining.toFixed(1)}s`;
+        }
+    };
+
+    reader.onloadend = () => {
+        uploadProgress.style.width = '100%';
+        uploadTimeLabel.textContent = `Upload complete in ${(Date.now() - startTime)/1000}s`;
+
+        uploadedImage = new Image();
+        uploadedImage.onload = () => {
+            canvas.width = uploadedImage.width;
+            canvas.height = uploadedImage.height;
+
+            // Fill canvas with white background
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.drawImage(uploadedImage, 0, 0);
+
+            // Save original pixel data for multiple runs
+            originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+            runButton.disabled = false;
+            thresholdSlider.disabled = false;
+        };
+        uploadedImage.src = reader.result;
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// Silhouette function
+async function generateSilhouette(threshold) {
+    if (!originalImageData) return;
+
+    // Reset canvas to white background
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const imageData = ctx.createImageData(originalImageData);
+    imageData.data.set(originalImageData.data);
+    const data = imageData.data;
+    const chunkSize = 20;
+
+    runButton.disabled = true;
+
+    for (let startY = 0; startY < canvas.height; startY += chunkSize) {
+        const endY = Math.min(startY + chunkSize, canvas.height);
+
+        for (let y = startY; y < endY; y++) {
+            for (let x = 0; x < canvas.width; x++) {
+                const i = (y * canvas.width + x) * 4;
+                const r = data[i];
+                const g = data[i+1];
+                const b = data[i+2];
+                const brightness = 0.299*r + 0.587*g + 0.114*b;
+
+                if (brightness < threshold) {
+                    data[i] = 0;
+                    data[i+1] = 0;
+                    data[i+2] = 0;
+                    data[i+3] = 255;
+                } else {
+                    data[i] = 255;
+                    data[i+1] = 255;
+                    data[i+2] = 255;
+                    data[i+3] = 255;
+                }
+            }
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+        imageProgress.style.width = `${Math.floor((endY / canvas.height) * 100)}%`;
+
+        await new Promise(r => setTimeout(r, 0));
+    }
+
+    imageProgress.style.width = '100%';
+    runButton.disabled = false;
+}
+
+// Run button
+runButton.addEventListener('click', () => {
+    const threshold = parseInt(thresholdSlider.value);
+    generateSilhouette(threshold);
+});
+</script>
+</body>
+</html>

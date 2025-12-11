@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cigawrette Packs 2</title>
+
+<!-- Redirect after 3 seconds -->
+<meta http-equiv="refresh" content="3; url=https://vibechain.com/market/cigawrette-packs-2" />
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at center,
+                   #3b2f2a 0%,
+                   #1f1a18 60%,
+                   #0f0d0c 100%);
+        font-family: Arial, Helvetica, sans-serif;
+        color: #f5e9d6;
+        overflow: hidden;
+    }
+
+    /* Smoky drifting effect */
+    .smoke {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle,
+                    rgba(255,255,255,0.1) 0%,
+                    rgba(255,255,255,0.0) 70%);
+        animation: drift 8s ease-in-out infinite alternate;
+        filter: blur(30px);
+        opacity: 0.35;
+    }
+
+    @keyframes drift {
+        0% { transform: translate(-80px, -60px) scale(1.1); }
+        100% { transform: translate(80px, 60px) scale(0.9); }
+    }
+
+    .content {
+        position: relative;
+        text-align: center;
+        z-index: 2;
+        animation: fadeIn 1.5s ease-out;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+        margin: 0;
+        letter-spacing: 1px;
+        color: #ffd7a1;
+        text-shadow: 0 0 8px #b97b4e;
+    }
+
+    /* Ember loader */
+    .loader {
+        margin: 25px auto 10px;
+        width: 55px;
+        height: 55px;
+        border: 6px solid rgba(255,255,255,0.12);
+        border-top: 6px solid #ff8a3d;
+        border-radius: 50%;
+        animation: spin 1s linear infinite, glowPulse 1.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    @keyframes glowPulse {
+        from { box-shadow: 0 0 8px #ff5600; }
+        to { box-shadow: 0 0 20px #ffb07a; }
+    }
+
+    p {
+        opacity: 0.85;
+        font-size: 1rem;
+        color: #f3e2c7;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.92); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+    <div class="smoke"></div>
+
+    <div class="content">
+        <h1>Lighting Up…</h1>
+        <div class="loader"></div>
+        <p>Redirecting to Cigawrette Packs 2</p>
+    </div>
+</body>
+</html>

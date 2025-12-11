@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>McGeeverse</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: radial-gradient(circle at center, #0b3d2e 0%, #02130e 70%, #000000 100%);
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    /* STARFIELD ANIMATION */
+    .stars {
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+        animation: star-move 20s linear infinite;
+        opacity: 0.4;
+    }
+    @keyframes star-move {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-1000px); }
+    }
+
+    /* CONTAINER */
+    .content {
+        position: relative;
+        z-index: 2;
+        animation: fadeIn 3s ease;
+        padding-top: 10vh;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* COIN LOGO */
+    .coin {
+        width: 180px;
+        height: 180px;
+        margin: auto;
+        border-radius: 50%;
+        animation: neonGlow 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes neonGlow {
+        from { filter: drop-shadow(0 0 6px #25e09a); }
+        to { filter: drop-shadow(0 0 20px #34ffbf); }
+    }
+
+    /* COUNTDOWN TIMER */
+    #countdown {
+        font-size: 2.2rem;
+        margin-top: 20px;
+        animation: neonGlow 2s ease-in-out infinite alternate;
+    }
+
+    /* MAIN TEXT */
+    h1 {
+        font-size: 3rem;
+        margin-top: 30px;
+        letter-spacing: 4px;
+        display: block;
+    }
+
+    .soon {
+        display: block;
+        margin-top: 10px;
+        font-size: 3.5rem;
+        font-weight: bold;
+        color: #6bffcf;
+        animation: strobe 0.8s infinite;
+    }
+
+    @keyframes strobe {
+        0% { opacity: 1; }
+        50% { opacity: 0.1; }
+        100% { opacity: 1; }
+    }
+
+    /* MOBILE ADAPTATION */
+    @media (max-width: 600px) {
+        h1 { font-size: 2rem; }
+        .soon { font-size: 2.2rem; }
+        #countdown { font-size: 1.5rem; }
+        .coin { width: 130px; height: 130px; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="content">
+    <img class="coin" src="https://storage.nadapp.net/cdn-cgi/image/width=300,height=300,fit=cover,quality=75,format=auto/coin/f8109be8-d834-4148-b856-070134cedc57">
+
+    <h1>Journey with us to the stars</h1>
+    <span class="soon">SOON!</span>
+
+    <div id="countdown"></div>
+</div>
+
+<script>
+    function updateCountdown() {
+        const target = new Date("January 1, 2026 00:00:00").getTime();
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        if (diff <= 0) {
+            document.getElementById("countdown").innerHTML = "HAPPY NEW YEAR!";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+</script>
+
+</body>
+</html>

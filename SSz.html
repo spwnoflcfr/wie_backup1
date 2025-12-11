@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SSz</title>
+  <style>
+    :root{
+      --bg1: #060606;
+      --bg2: #0d0d0f;
+      --bone: #e8e6df;
+      --blood: #b30000;
+      --blood2: #ff1a1a;
+      --shadow-red: 0 0 18px rgba(255,0,0,0.35);
+      --ghost: rgba(255,255,255,0.04);
+      --radius: 14px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    html,body{margin:0;height:100%}
+    body{
+      background: radial-gradient(900px 500px at 70% 10%, rgba(255,0,0,0.06), transparent 10%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: #f5f5f5;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    /* fog */
+    .fog,.fog.two{
+      position:absolute;
+      left:-10%;top:10%;
+      width:120%;height:120%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+      filter:blur(45px);
+      opacity:0.2;
+      animation: drift 24s linear infinite;
+      pointer-events:none;
+    }
+    .fog.two{
+      top:40%;opacity:0.12;
+      animation-duration:32s;
+      filter:blur(70px);
+    }
+    @keyframes drift{
+      0%{transform:translateX(-4%)}
+      50%{transform:translateX(4%)}
+      100%{transform:translateX(-4%)}
+    }
+
+    .scene{
+      position:relative;
+      width:92%;max-width:930px;
+      padding:48px;
+      display:grid;
+      place-items:center;
+      gap:16px;
+      z-index:2;
+      text-align:center;
+    }
+
+    /* Skull moon */
+    .skullmoon{
+      position:relative;
+      width:200px;height:200px;
+      border-radius:50%;
+      background: radial-gradient(circle at 50% 50%, #ddd, #bbb 65%, #999);
+      box-shadow:0 0 85px rgba(255,0,0,0.15), inset -10px -10px 40px rgba(0,0,0,0.35);
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* skull face */
+    .skullmoon::before{
+      content:"";
+      position:absolute;
+      width:100%;height:100%;
+      background:
+        radial-gradient(circle at 35% 40%, #000 10%, transparent 13%),
+        radial-gradient(circle at 65% 40%, #000 10%, transparent 13%),
+        radial-gradient(circle at 50% 72%, #000 14%, transparent 18%);
+      opacity:0.9;
+    }
+
+    h1{
+      margin:6px 0 0;
+      font-size:clamp(26px,4vw,36px);
+      text-shadow:0 0 8px rgba(255,0,0,0.5);
+      color:var(--bone);
+    }
+    p{margin:0;font-size:clamp(12px,1.6vw,16px);opacity:0.85;color:#e7e7e7}
+
+    /* hill shadow */
+    .hill{
+      position:absolute;
+      bottom:-6%;left:0;
+      width:120%;height:38%;
+      background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0.6), rgba(0,0,0,0.95) 60%);
+      clip-path: polygon(0 60%, 8% 45%, 18% 57%, 28% 44%, 40% 59%, 53% 43%, 66% 61%, 78% 47%, 90% 60%, 100% 48%, 100% 100%, 0 100%);
+      z-index:1;
+    }
+
+    /* bones (flying) */
+    .bone{
+      position:absolute;
+      width:48px;height:18px;
+      top:16%;left:8%;
+      animation: boneFly 4s ease-in-out infinite;
+      opacity:0.9;
+    }
+    .bone svg{width:100%;height:100%;fill:#e0d9cf}
+    .bone.b2{top:10%;left:55%;animation-duration:3s;transform:scale(.9)}
+    .bone.b3{top:22%;left:78%;animation-duration:5s;transform:scale(.7);opacity:0.7}
+    @keyframes boneFly{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+      100%{transform:translateY(0)}
+    }
+
+    /* grid */
+    .link-grid{
+      display:grid;
+      width:100%;max-width:900px;
+      gap:14px;
+      grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    }
+
+    .btn{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      padding:14px 16px;
+      border-radius:var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,0,0,0.15));
+      border:1px solid rgba(255,0,0,0.2);
+      color:var(--bone);
+      text-decoration:none;
+      font-weight:600;
+      letter-spacing:.6px;
+      box-shadow: var(--shadow-red);
+      transition:transform .18s, box-shadow .18s, background .18s;
+    }
+    .btn:hover{
+      transform:translateY(-6px) scale(1.02);
+      box-shadow:0 8px 26px rgba(255,0,0,0.4),0 0 22px rgba(255,0,0,0.2);
+      background:linear-gradient(180deg, rgba(255,0,0,0.25), rgba(180,0,0,0.4));
+    }
+
+    .emoji{font-size:19px;filter:drop-shadow(0 2px 6px rgba(255,0,0,0.4))}
+
+    /* socials */
+    .socials{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .social{
+      padding:10px 12px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:linear-gradient(180deg,rgba(255,0,0,0.08),rgba(0,0,0,0.28));
+      border:1px solid rgba(255,0,0,0.2);
+      text-decoration:none;
+      color:var(--bone);
+      transition:transform .16s;
+    }
+    .social:hover{
+      transform:translateY(-4px);
+    }
+
+    footer{margin-top:10px;font-size:12px;opacity:0.7}
+
+    @media(max-width:520px){
+      .link-grid{grid-template-columns:repeat(2,1fr)}
+      .skullmoon{width:140px;height:140px}
+    }
+  </style>
+</head>
+<body>
+  <div class="fog"></div>
+  <div class="fog two"></div>
+
+  <div class="scene">
+    <div class="skullmoon"></div>
+
+    <h1>The Cryptic Crypt</h1>
+    <p>Choose carefully… </p>
+
+    <!-- 8 link buttons -->
+    <div class="link-grid">
+      <a class="btn" href="https://www.scatter.art/collection/sadskullz"><span class="emoji">💀</span> Sadskullz</a>
+      <a class="btn" href="https://www.scatter.art/collection/sadskullz_exclusive"><span class="emoji">🩸</span> Sadskullz_exclusive</a>
+      <a class="btn" href="https://www.scatter.art/collection/sadskullz_gift"><span class="emoji">🦴</span> Sadskullz_gift</a>
+      <a class="btn" href="https://www.scatter.art/collection/sadskull"><span class="emoji">⚰️</span> Sadskull</a>
+      <a class="btn" href="https://www.vvv.so/sadskullz-opus-42"><span class="emoji">🕯️</span>Sadskullz_Opus 42s</a>
+      <a class="btn" href="https://www.vvv.so/sadskullz-gae-shit"><span class="emoji">🩻</span> Sadskullz_Gae-Shit</a>
+      <a class="btn" href="https://vibechain.com/market/sad-skullz-ex"><span class="emoji">🩶</span> Sadskullz_EX</a>
+       <a class="btn" href="https://etherscan.io/token/0x194569ac3c44c219a67f2722c8c965a06bf47bc3"><span class="emoji">🪙</span> $SSz</a>
+
+ 
+    </div>
+
+    <!-- socials -->
+    <div class="socials">
+      <!-- Telegram -->
+      <a class="social" href="https://t.me/sadskullz">
+        <svg width="18" height="18" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(20,20) scale(0.8)">
+            <path d="M120 0C53.73 0 0 53.73 0 120s53.73 120 120 120 120-53.73 120-120S186.27 0 120 0zm54.58 79.99l-17.66 83.4c-1.33 6.1-4.83 7.62-9.8 4.75l-27.08-20.01-13.03 12.55c-1.44 1.44-2.64 2.64-5.41 2.64l1.94-27.83 50.6-45.65c2.2-1.94-.48-3.01-3.4-1.07l-62.5 39.3-26.93-8.42c-5.84-1.83-5.92-5.84 1.23-8.63l105.73-40.77c4.9-1.83 9.18 1.12 7.98 8.16z" fill="#ff1a1a"/>
+          </g>
+        </svg>
+        Telegram
+      </a>
+
+      <!-- Twitter -->
+      <a class="social" href="https://x.com/sadskullz_jane">
+        <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#ff1a1a" d="M23 4.56c-.77.35-1.6.58-2.46.69a4.26 4.26 0 0 0 1.88-2.36 8.53 8.53 0 0 1-2.7 1.03 4.25 4.25 0 0 0-7.24 3.88 12.06 12.06 0 0 1-8.76-4.44 4.25 4.25 0 0 0 1.32 5.67c-.66-.02-1.28-.2-1.83-.5 0 .02 0 .04 0 .06a4.25 4.25 0 0 0 3.41 4.17 4.29 4.29 0 0 1-1.92.07 4.26 4.26 0 0 0 3.97 2.95A8.52 8.52 0 0 1 1.7 19.3 12.03 12.03 0 0 0 7.29 21c7.55 0 11.68-6.26 11.68-11.68v-.53A8.35 8.35 0 0 0 23 4.56z"/>
+        </svg>
+        Twitter
+      </a>
+    </div>
+
+    <footer>© McGeeverse • Skullz</footer>
+  </div>
+
+  <!-- Flying bones -->
+  <div class="bone">
+    <svg viewBox="0 0 64 32"><path d="M8 10c2-4 6-6 10-4 0 0 8 4 10 4s10-4 10-4c4-2 8 0 10 4-2-2-6-2-10 0 0 0-8 4-10 4s-10-4-10-4c-4-2-8-2-10 0z"/></svg>
+  </div>
+  <div class="bone b2">
+    <svg viewBox="0 0 64 32"><path d="M8 10c2-4 6-6 10-4 0 0 8 4 10 4s10-4 10-4c4-2 8 0 10 4-2-2-6-2-10 0 0 0-8 4-10 4s-10-4-10-4c-4-2-8-2-10 0z"/></svg>
+  </div>
+  <div class="bone b3">
+    <svg viewBox="0 0 64 32"><path d="M8 10c2-4 6-6 10-4 0 0 8 4 10 4s10-4 10-4c4-2 8 0 10 4-2-2-6-2-10 0 0 0-8 4-10 4s-10-4-10-4c-4-2-8-2-10 0z"/></svg>
+  </div>
+
+  <div class="hill"></div>
+</body>
+</html>

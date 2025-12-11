@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WooLong International Exchange</title>
+    <style>
+        :root {
+            --neon-pink: #ff2a6d;
+            --neon-blue: #05d9e8;
+            --neon-purple: #d300c5;
+            --dark-bg: #0d0221;
+            --darker-bg: #050115;
+            --text: #d1f7ff;
+            --glow: 0 0 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, var(--neon-purple) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, var(--neon-blue) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(13, 2, 33, 0.8);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 
+                var(--glow) var(--neon-blue),
+                inset var(--glow) var(--neon-blue);
+            border-radius: 5px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--neon-pink);
+        }
+
+        h1 {
+            color: var(--neon-pink);
+            font-size: 2.5rem;
+            text-shadow: 0 0 5px var(--neon-pink);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .subtitle {
+            color: var(--text);
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .control-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .control-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--darker-bg);
+            border: 1px solid var(--neon-blue);
+            color: var(--text);
+            font-size: 1rem;
+            border-radius: 3px;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 10px;
+            accent-color: var(--neon-pink);
+        }
+
+        button {
+            background-color: var(--neon-pink);
+            color: var(--dark-bg);
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--neon-purple);
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--darker-bg);
+            border: 1px solid var(--neon-purple);
+            border-radius: 5px;
+            box-shadow: var(--glow) var(--neon-purple);
+        }
+
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: var(--darker-bg);
+            border: 1px solid var(--neon-blue);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--neon-pink);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--neon-blue);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background-color: rgba(5, 217, 232, 0.1);
+            padding: 15px;
+            border: 1px solid var(--neon-blue);
+            border-radius: 3px;
+        }
+
+        .stat-card h3 {
+            color: var(--neon-blue);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--neon-pink);
+        }
+
+        .top-holders {
+            margin-top: 20px;
+        }
+
+        .top-holders h3 {
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--neon-purple);
+            padding-bottom: 5px;
+        }
+
+        .holder-list {
+            list-style-type: none;
+        }
+
+        .holder-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255, 42, 109, 0.3);
+        }
+
+        .holder-address {
+            color: var(--neon-blue);
+            font-family: monospace;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .holder-balance {
+            color: var(--neon-pink);
+            font-weight: bold;
+        }
+
+        .terminal {
+            background-color: var(--darker-bg);
+            border: 1px solid var(--neon-blue);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 3px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .terminal-line {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .terminal-info {
+            color: var(--neon-blue);
+        }
+
+        .terminal-success {
+            color: #00ff88;
+        }
+
+        .terminal-error {
+            color: var(--neon-pink);
+        }
+
+        .terminal-warning {
+            color: #ffcc00;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--neon-purple);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Glitch effect for title */
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff00ff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #00ffff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            10% { clip: rect(112px, 9999px, 76px, 0); }
+            20% { clip: rect(85px, 9999px, 77px, 0); }
+            30% { clip: rect(27px, 9999px, 97px, 0); }
+            40% { clip: rect(64px, 9999px, 98px, 0); }
+            50% { clip: rect(61px, 9999px, 85px, 0); }
+            60% { clip: rect(99px, 9999px, 114px, 0); }
+            70% { clip: rect(34px, 9999px, 115px, 0); }
+            80% { clip: rect(98px, 9999px, 129px, 0); }
+            90% { clip: rect(43px, 9999px, 96px, 0); }
+            100% { clip: rect(82px, 9999px, 64px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 119px, 0); }
+            10% { clip: rect(66px, 9999px, 151px, 0); }
+            20% { clip: rect(33px, 9999px, 71px, 0); }
+            30% { clip: rect(87px, 9999px, 66px, 0); }
+            40% { clip: rect(82px, 9999px, 30px, 0); }
+            50% { clip: rect(64px, 9999px, 43px, 0); }
+            60% { clip: rect(68px, 9999px, 109px, 0); }
+            70% { clip: rect(100px, 9999px, 130px, 0); }
+            80% { clip: rect(76px, 9999px, 129px, 0); }
+            90% { clip: rect(84px, 9999px, 103px, 0); }
+            100% { clip: rect(91px, 9999px, 79px, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="glitch" data-text="NEOPUNK TOKEN SNAPSHOT">Woolong International Exchange</h1>
+            <h2>ERC20/721/1155 HOLDER ANALYSIS</h2>
+            <p class="subtitle">Scan blockchain history to generate token holder snapshots</p>
+        </header>
+
+        <div class="control-panel">
+            <div>
+                <div class="input-group">
+                    <label for="contract-address">CONTRACT ADDRESS</label>
+                    <input type="text" id="contract-address" placeholder="0x..." required>
+                </div>
+
+                <div class="input-group">
+                    <label for="deployment-block">DEPLOYMENT BLOCK (OPTIONAL)</label>
+                    <input type="number" id="deployment-block" placeholder="Leave blank to auto-detect">
+                </div>
+            </div>
+
+            <div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="refresh-data">
+                    <label for="refresh-data">REFRESH DATA FROM FIRST BLOCK</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="output-csv">
+                    <label for="output-csv">EXPORT CSV</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="debug-mode">
+                    <label for="debug-mode">DEBUG MODE</label>
+                </div>
+
+                <button id="scan-button">SCAN BLOCKCHAIN</button>
+            </div>
+        </div>
+
+        <div class="progress-container" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">
+                <span class="progress-current">0</span>
+                <span class="progress-total">0</span>
+            </div>
+        </div>
+
+        <div class="terminal">
+            <div class="terminal-line">Ready to scan blockchain...</div>
+        </div>
+
+        <div class="results" style="display: none;">
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>TRANSACTIONS PROCESSED</h3>
+                    <p id="tx-count">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>UNIQUE TRADERS</h3>
+                    <p id="unique-traders">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>CURRENT HOLDERS</h3>
+                    <p id="current-holders">0</p>
+                </div>
+            </div>
+
+            <div class="top-holders">
+                <h3>TOP 10 HOLDERS</h3>
+                <ul class="holder-list" id="top-holders">
+                    <!-- Will be populated by JavaScript -->
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>NEOPUNK TOOLKIT v1.0 | SANKO.xyz RPC</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const scanButton = document.getElementById('scan-button');
+            const contractAddressInput = document.getElementById('contract-address');
+            const deploymentBlockInput = document.getElementById('deployment-block');
+            const refreshDataCheckbox = document.getElementById('refresh-data');
+            const outputCsvCheckbox = document.getElementById('output-csv');
+            const debugModeCheckbox = document.getElementById('debug-mode');
+            const progressContainer = document.querySelector('.progress-container');
+            const progressFill = document.querySelector('.progress-fill');
+            const progressCurrent = document.querySelector('.progress-current');
+            const progressTotal = document.querySelector('.progress-total');
+            const terminal = document.querySelector('.terminal');
+            const resultsSection = document.querySelector('.results');
+            const txCountElement = document.getElementById('tx-count');
+            const uniqueTradersElement = document.getElementById('unique-traders');
+            const currentHoldersElement = document.getElementById('current-holders');
+            const topHoldersList = document.getElementById('top-holders');
+
+            // Mock functionality - in a real app, this would connect to your backend
+            scanButton.addEventListener('click', function() {
+                const contractAddress = contractAddressInput.value.trim();
+                if (!contractAddress) {
+                    addTerminalLine('Please enter a contract address', 'error');
+                    return;
+                }
+
+                // Reset UI
+                terminal.innerHTML = '<div class="terminal-line">Starting blockchain scan...</div>';
+                resultsSection.style.display = 'none';
+                progressContainer.style.display = 'block';
+                progressFill.style.width = '0%';
+
+                // Mock scan process
+                addTerminalLine(`Contract Address: ${contractAddress}`, 'info');
+                
+                const deploymentBlock = deploymentBlockInput.value || 'auto-detect';
+                addTerminalLine(`Deployment Block: ${deploymentBlock}`, 'info');
+                
+                if (refreshDataCheckbox.checked) {
+                    addTerminalLine('Refresh mode: Scanning from first block', 'warning');
+                }
+                
+                if (outputCsvCheckbox.checked) {
+                    addTerminalLine('Output format: CSV will be generated', 'info');
+                }
+                
+                if (debugModeCheckbox.checked) {
+                    addTerminalLine('Debug mode: Enabled', 'warning');
+                }
+                
+                addTerminalLine('Detecting contract type...', 'info');
+                
+                // Simulate contract type detection
+                setTimeout(() => {
+                    const contractTypes = ['ERC20', 'ERC721', 'ERC1155'];
+                    const randomType = contractTypes[Math.floor(Math.random() * contractTypes.length)];
+                    addTerminalLine(`Contract type detected: ${randomType}`, 'success');
+                    
+                    // Simulate token info
+                    addTerminalLine(`Token found: TEST - Neopunk Test Token`, 'success');
+                    
+                    // Simulate deployment block detection
+                    setTimeout(() => {
+                        const deploymentBlock = Math.floor(Math.random() * 15000000);
+                        addTerminalLine(`Found! Deployment Block: ${deploymentBlock}`, 'success');
+                        
+                        // Simulate scanning progress
+                        simulateBlockchainScan();
+                    }, 1000);
+                }, 1500);
+            });
+
+            function simulateBlockchainScan() {
+                const totalBlocks = 100;
+                let scannedBlocks = 0;
+                
+                progressTotal.textContent = totalBlocks;
+                
+                const scanInterval = setInterval(() => {
+                    scannedBlocks += Math.floor(Math.random() * 5) + 1;
+                    
+                    if (scannedBlocks >= totalBlocks) {
+                        scannedBlocks = totalBlocks;
+                        clearInterval(scanInterval);
+                        
+                        // Scan complete
+                        progressFill.style.width = '100%';
+                        progressCurrent.textContent = totalBlocks;
+                        
+                        addTerminalLine('Scan complete! Processing results...', 'success');
+                        
+                        // Show results
+                        setTimeout(showResults, 1000);
+                    } else {
+                        const progressPercent = (scannedBlocks / totalBlocks) * 100;
+                        progressFill.style.width = `${progressPercent}%`;
+                        progressCurrent.textContent = scannedBlocks;
+                        
+                        if (Math.random() > 0.7) {
+                            addTerminalLine(`Processing block ${scannedBlocks}...`, 'info');
+                        }
+                    }
+                }, 200);
+            }
+
+            function showResults() {
+                // Mock results
+                const txCount = Math.floor(Math.random() * 5000) + 1000;
+                const uniqueTraders = Math.floor(txCount / (Math.random() * 5 + 2));
+                const currentHolders = Math.floor(uniqueTraders / (Math.random() * 3 + 1));
+                
+                txCountElement.textContent = txCount.toLocaleString();
+                uniqueTradersElement.textContent = uniqueTraders.toLocaleString();
+                currentHoldersElement.textContent = currentHolders.toLocaleString();
+                
+                // Generate mock top holders
+                topHoldersList.innerHTML = '';
+                for (let i = 0; i < 10; i++) {
+                    const balance = (Math.random() * 1000000).toFixed(2);
+                    const address = `0x${Math.random().toString(16).substr(2, 40)}`;
+                    
+                    const li = document.createElement('li');
+                    li.className = 'holder-item';
+                    li.innerHTML = `
+                        <span class="holder-address">${address}</span>
+                        <span class="holder-balance">${parseFloat(balance).toLocaleString()} TEST</span>
+                    `;
+                    topHoldersList.appendChild(li);
+                }
+                
+                addTerminalLine('Results processed successfully!', 'success');
+                addTerminalLine(`Snapshot saved: TEST-${contractAddressInput.value.trim()}.json`, 'success');
+                
+                if (outputCsvCheckbox.checked) {
+                    addTerminalLine(`CSV saved: TEST-${contractAddressInput.value.trim()}.csv`, 'success');
+                }
+                
+                resultsSection.style.display = 'block';
+            }
+
+            function addTerminalLine(text, type = 'info') {
+                const line = document.createElement('div');
+                line.className = `terminal-line terminal-${type}`;
+                line.textContent = text;
+                terminal.appendChild(line);
+                terminal.scrollTop = terminal.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>

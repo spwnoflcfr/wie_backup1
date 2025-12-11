@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purple People Eater: The Token</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0016;
+            overflow: hidden;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* ============================
+           STARFIELD BACKGROUND
+        ============================ */
+        .stars, .stars:before, .stars:after {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 2px;
+            background: transparent;
+            box-shadow: 
+                1000px 200px #fff, 200px 300px #fff, 500px 800px #fff,
+                300px 1200px #fff, 900px 900px #fff, 1100px 150px #fff,
+                1300px 700px #fff, 400px 1100px #fff, 50px 500px #fff,
+                1400px 400px #fff;
+            animation: animStar 60s linear infinite;
+            z-index: -3;
+        }
+
+        .stars:before {
+            content: "";
+            top: 50%;
+            left: 50%;
+            transform: scale(1.5);
+        }
+
+        .stars:after {
+            content: "";
+            top: -50%;
+            left: -50%;
+            transform: scale(2);
+        }
+
+        @keyframes animStar {
+            from { transform: translateY(0); }
+            to { transform: translateY(-2000px); }
+        }
+
+        /* ============================
+           FLOATING GLOW ORBS
+        ============================ */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -2;
+        }
+
+        .orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(157,0,255,0.5), rgba(157,0,255,0));
+            border-radius: 50%;
+            animation: float 14s infinite ease-in-out alternate;
+            filter: blur(40px);
+        }
+        .orb:nth-child(1) { top: 10%; left: 10%; animation-duration: 15s; }
+        .orb:nth-child(2) { top: 70%; left: 60%; animation-duration: 18s; }
+        .orb:nth-child(3) { top: 40%; left: 30%; animation-duration: 20s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, -60px) scale(1.3); }
+        }
+
+        /* ============================
+           MAIN CONTENT
+        ============================ */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        img {
+            width: 60%;
+            max-width: 250px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px #a200ff;
+        }
+
+        p {
+            font-size: 1.2em;
+            opacity: 0.85;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #8a00df;
+            padding: 15px 35px;
+            color: white;
+            font-size: 1.2em;
+            border-radius: 8px;
+            transition: 0.25s ease-in-out;
+            box-shadow: 0 0 15px rgba(138,0,223,0.7);
+        }
+
+        .btn:hover {
+            background: #b200ff;
+            box-shadow: 0 0 25px rgba(178,0,255,1);
+        }
+
+        /* ============================
+           AUDIO PLAYER BUTTON
+        ============================ */
+        #audioControl {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(70,0,130,0.7);
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 20;
+            border: 1px solid #bb00ff;
+            box-shadow: 0 0 10px rgba(187,0,255,0.8);
+            user-select: none;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            p { font-size: 1em; }
+            img { width: 70%; }
+            .btn { font-size: 1.1em; padding: 12px 28px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bgm" autoplay loop>
+        <source src="https://dn721609.ca.archive.org/0/items/ka-40-sheb-wooley-purple-people-eater-mgm-k12651/40.%20Sheb%20Wooley%20-%20Purple%20people%20eater%20MGM%20K12651.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Play/Pause Button -->
+    <div id="audioControl" onclick="toggleAudio()">⏸ Pause Music</div>
+
+    <script>
+        function toggleAudio() {
+            const audio = document.getElementById("bgm");
+            const btn = document.getElementById("audioControl");
+
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = "⏸ Pause Music";
+            } else {
+                audio.pause();
+                btn.innerHTML = "▶ Play Music";
+            }
+        }
+    </script>
+
+    <!-- STARFIELD -->
+    <div class="stars"></div>
+
+    <!-- GLOW ORBS -->
+    <div class="background">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg2.clipart-library.com%2F26%2Fpurple-people-eater-clip-art%2Fpurple-people-eater-clip-art-19.jpg&f=1&nofb=1&ipt=c0af5155600f72a3d3e8f456d242db4d12b4925f5eca3a1399edfb5f2550c112" alt="Logo">
+
+        <h1>Welcome to the Token Launch</h1>
+        <p>Join the launchpad and secure your tokens early.</p>
+
+        <a class="btn" href="https://nad.fun/tokens/0xDa923e468afC78c7CF6D7db2a9A253f3Ee5c7777" target="_blank">
+            Go to Launchpad
+        </a>
+    </div>
+
+</body>
+</html>

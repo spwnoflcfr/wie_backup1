@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Silhouette Generator - Fast Tiny Model</title>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.0.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/body-pix@2.0.5"></script>
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #f0f0f0;
+    padding: 20px;
+  }
+  canvas {
+    border: 1px solid #333;
+    margin-top: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .progress-container {
+    width: 80%;
+    background: #ccc;
+    border-radius: 10px;
+    margin: 20px auto;
+    height: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #4caf50;
+    border-radius: 10px;
+    transition: width 0.1s;
+  }
+</style>
+</head>
+<body>
+<h1>AI Silhouette Generator - Tiny Model</h1>
+
+<p>Model Loading Progress:</p>
+<div class="progress-container">
+  <div id="model-progress" class="progress-bar"></div>
+</div>
+
+<input type="file" id="imageInput" accept="image/*" disabled><br>
+
+<p>Image Processing Progress:</p>
+<div class="progress-container">
+  <div id="image-progress" class="progress-bar"></div>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const imageInput = document.getElementById('imageInput');
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+const modelProgress = document.getElementById('model-progress');
+const imageProgress = document.getElementById('image-progress');
+
+let net = null;
+
+// Load tiny BodyPix model with fastest settings
+async function loadModel() {
+    net = await bodyPix.load({
+        architecture: 'MobileNetV1',
+        outputStride: 16,
+        multiplier: 0.25, // tiny model
+        quantBytes: 1      // smallest size
+    }, (progress) => {
+        modelProgress.style.width = `${Math.floor(progress * 100)}%`;
+    });
+    modelProgress.style.width = '100%';
+    imageInput.disabled = false;
+    console.log('Tiny BodyPix model loaded');
+}
+loadModel();
+
+imageInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file || !net) return;
+
+    const img = new Image();
+    img.onload = async () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        // Segment person in image
+        const segmentation = await net.segmentPerson(img, {
+            internalResolution: 'medium',
+            segmentationThreshold: 0.7
+        });
+
+        const imageData = ctx.createImageData(canvas.width, canvas.height);
+        const data = imageData.data;
+
+        const chunkSize = 20; // rows per update
+        for (let startY = 0; startY < canvas.height; startY += chunkSize) {
+            const endY = Math.min(startY + chunkSize, canvas.height);
+
+            for (let y = startY; y < endY; y++) {
+                for (let x = 0; x < canvas.width; x++) {
+                    const n = y * canvas.width + x;
+                    const i = n * 4;
+                    if (segmentation.data[n] === 1) {
+                        data[i] = 0;
+                        data[i+1] = 0;
+                        data[i+2] = 0;
+                        data[i+3] = 255;
+                    } else {
+                        data[i] = 255;
+                        data[i+1] = 255;
+                        data[i+2] = 255;
+                        data[i+3] = 255;
+                    }
+                }
+            }
+
+            // Update canvas for this chunk
+            ctx.putImageData(imageData, 0, 0);
+
+            // Update image progress
+            imageProgress.style.width = `${Math.floor((endY / canvas.height) * 100)}%`;
+
+            await new Promise(r => setTimeout(r, 0)); // allow UI refresh
+        }
+
+        imageProgress.style.width = '100%';
+    };
+
+    img.src = URL.createObjectURL(file);
+});
+</script>
+</body>
+</html>

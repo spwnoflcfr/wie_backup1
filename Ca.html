@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Copy to Clipboard</title>
+    <style>
+        #copyBtn {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        #copyBtn:hover {
+            background-color: #45a049;
+        }
+        #copyBtn.copied {
+            background-color: #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <button id="copyBtn">Copy CA</button>
+
+    <script>
+        const copyBtn = document.getElementById('copyBtn');
+        
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = '0x0235fbad11fd506e31657029f3734696c33bcd60'; // The text you want to copy
+            
+            // Modern clipboard API (recommended)
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(textToCopy)
+                    .then(() => {
+                        showCopiedFeedback();
+                    })
+                    .catch(err => {
+                        fallbackCopy(textToCopy);
+                    });
+            } else {
+                // Fallback for older browsers
+                fallbackCopy(textToCopy);
+            }
+        });
+
+        function fallbackCopy(text) {
+            // Old-school method using execCommand
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed'; // Avoid scrolling to bottom
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showCopiedFeedback();
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        function showCopiedFeedback() {
+            copyBtn.textContent = 'Copied!';
+            copyBtn.classList.add('copied');
+            
+            setTimeout(() => {
+                copyBtn.textContent = 'Copy CA';
+                copyBtn.classList.remove('copied');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

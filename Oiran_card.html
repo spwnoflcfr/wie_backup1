@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oiran Card Set</title>
+
+ <!-- add icon link -->
+    <link rel="icon" href="https://ia601900.us.archive.org/3/items/remove_background_and_make_transparent_202511/remove_background_and_make_transparent.jpeg"
+        type="image/x-icon" />
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #0f0f0f;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+  }
+  .card {
+    width: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 40px #ffffff, 0 0 70px #aaaaaa;
+    background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+    color: #fff;
+    padding: 20px;
+    position: relative;
+  }
+  .card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 20px #ffffff;
+    background: #222;
+    height: 200px;
+    display: block;
+  }
+  .card .diamonds {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 3px;
+  }
+  .diamond {
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    box-shadow: 0 0 5px currentColor;
+  }
+  .card h2 {
+    margin: 0 0 10px 0;
+    text-align: center;
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+  .card p, .card li {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #cccccc;
+    margin-bottom: 8px;
+  }
+  .skills { margin-top: 8px; }
+  .prompt {
+    font-size: 11px;
+    color: #66ffff;
+    background: #111111;
+    padding: 5px;
+    border-radius: 5px;
+    margin-top: 10px;
+    overflow-wrap: break-word;
+  }
+</style>
+</head>
+<body>
+
+<!-- Card 1: 1 Diamond, Karyū -->
+<div class="card" style="color: silver;">
+  <div class="diamonds"><div class="diamond"></div></div>
+  <img src="https://dn720702.ca.archive.org/0/items/oiranonsol/an_japanese_oiron_holding_a_solana_token%20%285%29.jpeg" alt="Karyū Oiran Level 1">
+  <h2>Karyū Oiran</h2>
+  <p>Level: Basic</p>
+  <ul class="skills"><li>Music</li></ul>
+  <div class="prompt">Prompt: "Karyū Oiran, level 1, wearing a layered kimono with subtle silver patterns, glowing obi, elegant hair ornaments, standing gracefully, highlighting music skill only."</div>
+</div>
+
+<!-- Card 2: 2 Diamonds, Zashiki -->
+<div class="card" style="color: gold;">
+  <div class="diamonds"><div class="diamond"></div><div class="diamond"></div></div>
+  <img src="https://dn720702.ca.archive.org/0/items/oiranonsol/an_japanese_oiron_holding_a_solana_token%20%284%29.jpeg" alt="Zashiki Oiran Level 2">
+  <h2>Zashiki Oiran</h2>
+  <p>Level: Intermediate</p>
+  <ul class="skills"><li>Music</li><li>Dance</li></ul>
+  <div class="prompt">Prompt: "Zashiki Oiran, level 2, wearing layered kimono with glowing gold patterns, vibrant obi, elaborate hair ornaments, performing graceful dance, emphasizing music and dance skills."</div>
+</div>
+
+<!-- Card 3: 3 Diamonds, Kōshi -->
+<div class="card" style="color: #b9f2ff;">
+  <div class="diamonds"><div class="diamond"></div><div class="diamond"></div><div class="diamond"></div></div>
+  <img src="https://dn720702.ca.archive.org/0/items/oiranonsol/an_japanese_oiron_holding_a_solana_token%20%283%29.jpeg" alt="Kōshi Oiran Level 3">
+  <h2>Kōshi Oiran</h2>
+  <p>Level: Advanced</p>
+  <ul class="skills"><li>Music</li><li>Dance</li><li>Art</li></ul>
+  <div class="prompt">Prompt: "Kōshi Oiran, level 3, wearing highly ornate layered kimono with bright diamond patterns, glowing obi, elaborate hair ornaments, dramatic pose, highlighting music, dance, and art skills."</div>
+</div>
+
+<!-- Card 4: 4 Diamonds, Tayū -->
+<div class="card" style="color: #50c878;">
+  <div class="diamonds"><div class="diamond"></div><div class="diamond"></div><div class="diamond"></div><div class="diamond"></div></div>
+  <img src="https://ia801907.us.archive.org/17/items/oiranonsol/an_japanese_oiron_holding_a_solana_token.jpeg" alt="Tayū Oiran Level 4">
+  <h2>Tayū Oiran</h2>
+  <p>Level: Master</p>
+  <ul class="skills"><li>Music</li><li>Dance</li><li>Art</li><li>Conversation/Intellect</li></ul>
+  <div class="prompt">Prompt: "Tayū Oiran, level 4, wearing luxurious kimono with intense emerald patterns, luminous obi, intricate hair ornaments, majestic pose, emphasizing all skills: music, dance, art, and intellectual conversation."</div>
+</div>
+
+</body>
+</html>

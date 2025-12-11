@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Woolong International Exchange</title>
+    <link rel="icon" href="https://bafybeiab2kgtb226q5i5vqwsvazn37n675o5zmxr6pwkyhe64jljedvsoe.ipfs.dweb.link?filename=woolong_neologo.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    
+    
+    /* Telegram Floating Button */
+.telegram-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    background: #0088cc;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2rem;
+    text-decoration: none;
+    box-shadow: 0 0 20px rgba(0, 136, 204, 0.6), 0 0 40px rgba(0, 136, 204, 0.4);
+    transition: 0.3s ease;
+    z-index: 999;
+}
+
+.telegram-float:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 30px rgba(0, 136, 204, 0.9), 0 0 60px rgba(0, 136, 204, 0.6);
+}
+
+.telegram-float:active {
+    transform: scale(1.05);
+}
+
+    
+    
+    
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            width: 100%;
+            overflow-y: auto; /* allow scrolling */
+            overflow-x: hidden;
+            padding: 20px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Background decorative elements */
+        .bg-decoration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .decoration-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        }
+
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            left: -150px;
+        }
+
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .circle-3 {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            right: 10%;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            margin-top: 40px;
+            margin-bottom: 100px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #a8a8c1;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 40px 0 20px 0;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .title span {
+            background: linear-gradient(45deg, #ffd166, #06d6a0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 40px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button:active {
+            transform: translateY(1px);
+        }
+
+        .button-icon {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animated {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .logo { font-size: 2rem; }
+            .container { padding: 30px 20px; }
+            .cta-button { width: 100%; max-width: 320px; }
+        }
+
+        @media (max-width: 480px) {
+            .title { font-size: 2rem; }
+            .logo { font-size: 1.7rem; }
+            .cta-button { padding: 14px 28px; font-size: 1rem; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="bg-decoration">
+        <div class="decoration-circle circle-1"></div>
+        <div class="decoration-circle circle-2"></div>
+        <div class="decoration-circle circle-3"></div>
+    </div>
+
+    <div class="container animated">
+        <a href="https://wie.neocities.org/WIE" class="logo">Woolong International Exchange</a>
+
+        <div class="subtitle">presents</div>
+
+
+
+<h1 class="title">McGeeverse <span>in SPACE!</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/mcgeeverse" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>McGee</a>
+        </div>
+
+
+        <h1 class="title">Oiran <span>on Solana</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/Oiranonsol" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>Enter the Experience</a>
+        </div>
+
+
+  <h1 class="title">Sadskullz <span>the Crypt</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/SSz" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>BOO!</a>
+        </div>
+
+
+
+
+
+<h1 class="title">LORE <span>for EVERYTHING!</span></h1>
+        <div class="buttons-container">
+            <a href="https://paragraph.com/@the-tempest" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>LORE</a>
+        </div>
+
+<h1 class="title">Merch <span>for Space Travel!</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/merch" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>Merch</a>
+        </div>
+
+        <h1 class="title">CANNAbuddiez <span>on ETH!</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/buddiez" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>Smoke em...</a>
+        </div>
+
+        <h1 class="title">Purple People Eater <span>on Monad</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/PPE" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>Eat Here</a>
+        </div>
+
+ <h1 class="title">Bug Warz <span>on Earth?</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/bugwarz" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>Join the Ranks</a>
+        </div>
+
+
+
+ <h1 class="title">McLoot <span>on EVERYWHERE</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/mclt" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>#McLoot</a>
+        </div>
+
+
+<h1 class="title">Wub157<span>on the blockchain!</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/wub157" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>Wubba Lubba</a>
+        </div>
+
+
+
+<h1 class="title">Cigawrette Packs 2 <span>on BASE.</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/CP2" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>Smoke Break</a>
+        </div>
+
+<h1 class="title">Gummy Chimp <span>in the Jungle.</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/gummychimp" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>OOAA!!</a>
+        </div>
+
+<h1 class="title">Monad Pilled <span>on Monad.</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/PILLED" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>Wake Up Neo!</a>
+        </div>
+
+
+<h1 class="title">Midlady <span>Beach EP1.</span></h1>
+        <div class="buttons-container">
+            <a href="https://wie.neocities.org/beach_episode" class="cta-button"><i class="fas fa-external-link-alt button-icon"></i>Fun in da sun.</a>
+        </div>
+
+
+
+
+
+        <div class="footer">© 2024 Woolong International Exchange. All rights reserved. </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const circles = document.querySelectorAll('.decoration-circle');
+            circles.forEach((circle, index) => {
+                circle.style.animation = `float ${5 + index * 2}s ease-in-out infinite alternate`;
+            });
+
+            const style = document.createElement('style');
+            style.textContent = `@keyframes float { from{transform:translateY(0) rotate(0);} to{transform:translateY(20px) rotate(5deg);} }`;
+            document.head.appendChild(style);
+        });
+    </script>
+    
+    <a href="https://t.me/McBankPunks" class="telegram-float" target="_blank">
+    <i class="fa-brands fa-telegram"></i>
+</a>
+
+    
+</body>
+</html>

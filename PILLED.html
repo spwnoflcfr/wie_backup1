@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONAD PILLED</title>
+<style>
+  /* Full page background */
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: url('https://ia601707.us.archive.org/18/items/chat-gpt-image-nov-25-2025-06-59-32-pm/ChatGPT%20Image%20Nov%2025%2C%202025%2C%2006_59_32%20PM.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #fff;
+  }
+
+  /* Floating pill button */
+  .pill {
+    background: linear-gradient(135deg, #a64ca6, #6f1fa3);
+    color: white;
+    padding: 25px 60px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(166,76,166,0.7);
+    animation: float 2s ease-in-out infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .pill:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(166,76,166,1);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  /* Countdown styles */
+  .countdown {
+    margin-top: 30px;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #a64ca6;
+    animation: flash 1s infinite;
+  }
+
+  @keyframes flash {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Purple pill button -->
+<a href="https://opensea.io/item/monad/0x68dc0494cc03e5cc63c7e1884893a38648ec2de2/1" class="pill">MONAD PILLED</a>
+
+<!-- Countdown -->
+<div id="countdown" class="countdown"></div>
+
+<script>
+  function updateCountdown() {
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const newYear = new Date(`December 31, ${currentYear} 23:59:59`);
+    
+    let diff = newYear - now;
+    if(diff < 0){
+      // If past New Year, countdown to next year
+      newYear.setFullYear(currentYear + 1);
+      diff = newYear - now;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('countdown').textContent =
+      `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+
+</body>
+</html>

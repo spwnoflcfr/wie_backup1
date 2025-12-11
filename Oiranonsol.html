@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oiran - On Solana</title>
+
+    <!-- add icon link -->
+    <link rel="icon" href="https://ia601900.us.archive.org/3/items/remove_background_and_make_transparent_202511/remove_background_and_make_transparent.jpeg"
+        type="image/x-icon" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e94560;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Cherry blossom animation */
+        .cherry-blossom {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            background: linear-gradient(45deg, #ffb7c5, #ff9eb5);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .top-text {
+            font-size: 6rem;
+            font-weight: bold;
+            text-shadow: 
+                0 0 20px #e94560,
+                0 0 40px #e94560,
+                0 0 60px #e94560;
+            margin-top: 2rem;
+            letter-spacing: 0.5rem;
+            background: linear-gradient(45deg, #e94560, #ff7aa2, #e94560);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 10px #e94560,
+                    0 0 20px #e94560,
+                    0 0 30px #e94560;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #e94560,
+                    0 0 30px #e94560,
+                    0 0 40px #e94560,
+                    0 0 50px #e94560;
+            }
+        }
+
+        .contract-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem 0;
+        }
+
+        .contract-placeholder {
+            background: rgba(233, 69, 96, 0.1);
+            border: 2px dashed #e94560;
+            border-radius: 15px;
+            padding: 2rem;
+            width: 100%;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .contract-placeholder:hover {
+            background: rgba(233, 69, 96, 0.2);
+            border: 2px solid #e94560;
+            transform: scale(1.02);
+        }
+
+        .contract-text {
+            color: #ff7aa2;
+            font-size: 1.2rem;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+        }
+
+        /* Social Buttons Container */
+        .social-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Base Button Styles */
+        .social-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            min-width: 180px;
+        }
+
+        .social-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .social-button:hover::before {
+            left: 100%;
+        }
+
+        .social-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Telegram Button */
+        .telegram-button {
+            background: linear-gradient(135deg, #0088cc, #00a2e8);
+            box-shadow: 
+                0 4px 15px rgba(0, 136, 204, 0.3),
+                0 0 20px rgba(0, 136, 204, 0.2);
+        }
+
+        .telegram-button:hover {
+            box-shadow: 
+                0 8px 25px rgba(0, 136, 204, 0.4),
+                0 0 30px rgba(0, 136, 204, 0.3);
+            background: linear-gradient(135deg, #00a2e8, #0088cc);
+        }
+
+        /* Instagram Button */
+        .instagram-button {
+            background: linear-gradient(135deg, #833AB4, #C13584, #E1306C, #FD1D1D, #F56040, #F77737);
+            box-shadow: 
+                0 4px 15px rgba(195, 53, 132, 0.3),
+                0 0 20px rgba(195, 53, 132, 0.2);
+        }
+
+        .instagram-button:hover {
+            box-shadow: 
+                0 8px 25px rgba(195, 53, 132, 0.4),
+                0 0 30px rgba(195, 53, 132, 0.3);
+            background: linear-gradient(135deg, #F77737, #FD1D1D, #E1306C, #C13584, #833AB4);
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+
+        .bottom-text {
+            font-size: 2.5rem;
+            font-weight: 300;
+            text-shadow: 0 0 10px #533483;
+            margin-bottom: 2rem;
+            letter-spacing: 0.3rem;
+            color: #533483;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .decoration.left {
+            left: 5%;
+            top: 20%;
+            transform: rotate(-15deg);
+        }
+
+        .decoration.right {
+            right: 5%;
+            bottom: 20%;
+            transform: rotate(15deg);
+        }
+
+        .fan {
+            width: 100px;
+            height: 150px;
+            background: linear-gradient(135deg, #e94560, #533483);
+            border-radius: 0 50% 50% 50%;
+            opacity: 0.3;
+            transform-origin: top left;
+            animation: fan-float 6s ease-in-out infinite;
+        }
+
+        @keyframes fan-float {
+            0%, 100% {
+                transform: rotate(-15deg) translateY(0px);
+            }
+            50% {
+                transform: rotate(-10deg) translateY(-20px);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .top-text {
+                font-size: 4rem;
+                letter-spacing: 0.3rem;
+            }
+            
+            .bottom-text {
+                font-size: 2rem;
+                letter-spacing: 0.2rem;
+            }
+            
+            .contract-placeholder {
+                min-height: 100px;
+                padding: 1.5rem;
+            }
+            
+            .social-button {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+                min-width: 160px;
+            }
+
+            .social-buttons {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-text {
+                font-size: 3rem;
+            }
+            
+            .bottom-text {
+                font-size: 1.5rem;
+            }
+            
+            .social-button {
+                padding: 10px 20px;
+                font-size: 1rem;
+                gap: 8px;
+                min-width: 140px;
+            }
+            
+            .social-icon {
+                width: 20px;
+                height: 20px;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cherry Blossom Animation -->
+    <div class="cherry-blossom" id="cherryBlossom"></div>
+
+    <!-- Decorative Elements -->
+    <div class="decoration left">
+        <div class="fan"></div>
+    </div>
+    <div class="decoration right">
+        <div class="fan"></div>
+    </div>
+
+    <div class="container">
+        <div class="top-text">
+        <a href="https://wie.neocities.org/Oiran_card"> 花魁
+        </a>
+        </div>
+        
+        <div class="contract-container">
+            <div class="contract-placeholder">
+             <a href="https://derp.trade/coin/UtQvNGSsNmwZk9fKPwaNxumkNrTc2gEZj3AsUAWderp">
+             
+                <div class="contract-text">derp_dot_trade</div>
+                
+                </a>
+                
+            </div>
+            
+            <!-- Social Buttons -->
+            <div class="social-buttons">
+                <a href="https://t.me/oiranonsol" class="social-button telegram-button" target="_blank" rel="noopener noreferrer">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.373 0 0 5.373 0 12C0 18.627 5.373 24 12 24C18.627 24 24 18.627 24 12C24 5.373 18.627 0 12 0Z" fill="currentColor"/>
+                        <path d="M17.925 7.175L16.325 17.025C16.125 17.925 15.625 18.125 14.875 17.725L11.875 15.525L10.375 16.925C10.275 17.025 10.175 17.125 10.075 17.125C9.975 17.125 9.875 17.025 9.875 16.925L10.075 13.925L16.025 8.725C16.225 8.525 16.025 8.425 15.725 8.625L8.475 13.125L5.575 12.225C4.675 11.925 4.675 11.425 5.775 11.025L17.125 6.325C17.825 6.125 18.325 6.425 17.925 7.175Z" fill="white"/>
+                    </svg>
+                    Telegram
+                </a>
+                
+                <a href="https://www.instagram.com/oiranonsol?igsh=MWo4dXo1Z2o3NHduMQ==" class="social-button instagram-button" target="_blank" rel="noopener noreferrer">
+                    <svg class="social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="white"/>
+                    </svg>
+                    Instagram
+                </a>
+            </div>
+        </div>
+        
+        <div class="bottom-text">ON SOLANA</div>
+    </div>
+
+    <script>
+        // Cherry blossom animation
+        function createCherryBlossom() {
+            const container = document.getElementById('cherryBlossom');
+            const petalCount = 15;
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                
+                // Random size
+                const size = Math.random() * 15 + 5;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                
+                // Random starting position
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.top = `-${size}px`;
+                
+                // Random animation
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(petal);
+            }
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            createCherryBlossom();
+            
+            // Add some interactive glow effect
+            const topText = document.querySelector('.top-text');
+            setInterval(() => {
+                topText.style.transform = 'scale(' + (1 + Math.random() * 0.05) + ')';
+            }, 2000);
+        });
+
+        // Add contract address when available (example)
+        function setContractAddress(address) {
+            const placeholder = document.querySelector('.contract-placeholder');
+            placeholder.innerHTML = `
+                <div style="color: #ff7aa2; font-family: monospace; font-size: 1.1rem; word-break: break-all;">
+                    ${address}
+                </div>
+                <div style="color: #533483; font-size: 0.9rem; margin-top: 0.5rem;">
+                    Click to copy
+                </div>
+            `;
+            
+            placeholder.style.cursor = 'pointer';
+            placeholder.addEventListener('click', function() {
+                navigator.clipboard.writeText(address);
+                const originalText = this.innerHTML;
+                this.innerHTML = '<div style="color: #00ff88;">✓ Copied to clipboard!</div>';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+
+        // Example usage:
+        // setContractAddress('9sQutD5HnRvjM1uui5cVC4w9xkMPAfYEV8ymug3Mon2Y');
+    </script>
+</body>
+</html>
